@@ -1,6 +1,6 @@
 <template>
   <header class="header">
-    <div class="menu-icon">☰</div>
+     <div class="menu-icon" aria-label="Abrir menu">☰</div>
 
     <div class="logo">
       <strong>CLIMAJÁ</strong>
@@ -12,9 +12,11 @@
       v-model="cep" 
       @keyup.enter="buscarClima" 
       type="text" 
-      placeholder="Busque por uma cep..." />
+      placeholder="Busque por uma cep..."
+      aria-label="Digite o CEP para buscar o clima"
+      :disabled="loading" />
       
-      <span class="search-icon">🔍</span>
+      <span class="search-icon" @click="buscarClima" role="button" aria-label="Buscar clima">🔍</span>    
     </div>
 
     <button class="login-button">
@@ -27,20 +29,38 @@
 <script setup>
 import { ref } from 'vue'
 const cep = ref('')
+const loading = ref(false) // Estado de carregamento para a busca
 const emit = defineEmits(['dadosClima'])
 
 const buscarClima = async () => {
   if (!cep.value) return
+  
+  // Validação simples do formato de CEP
+  const regexCep = /^[0-9]{5}-?[0-9]{3}$/;
+  if (!regexCep.test(cep.value)) {
+    alert('Por favor, insira um CEP válido!');
+    return;
+  }
 
   try {
+
+    loading.value = true;  // Inicia o carregamento
+    // 1. Limpa o CEP, removendo o hífen
+    const cepLimpo = cep.value.replace('-', '');
+
+    console.log('📦 CEP ionformado:', cepLimpo)
     // local
     //const response = await fetch(`http://127.0.0.1:5000/clima?cep=${cep.value}`)
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/clima?cep=${cep.value}`)
+    const response = await fetch(`http://clima2api.up.railway.app/clima?cep=${cepLimpo}`);
     const dados = await response.json()
     console.log('📦 Resultado da API:', dados)
+
+    // Emite os dados para o componente pai
     emit('dadosClima', dados)
   } catch (error) {
     console.error('❌ Erro ao buscar clima:', error)
+  }finally {
+    loading.value = false;  // Finaliza o carregamento
   }
 }
 </script>

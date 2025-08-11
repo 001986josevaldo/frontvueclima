@@ -1,14 +1,23 @@
 <template>
   <div class="info-box" v-if="dados">
     <h3 class="titulo">🧭 Coordenadas Geográficas</h3>
-    <li><strong>Latitude:</strong> {{ dados.latitude }}</li>
-    <li><strong>Longitude:</strong> {{ dados.longitude }}</li>
-    <li><strong>Elevação:</strong> {{ dados.elevation }} m</li>
+    <li><strong>Latitude:</strong> {{ dados.lat }}</li>
+    <li><strong>Longitude:</strong> {{ dados.lon }}</li>
+    <li><strong>Elevação:</strong> {{ elevation }} m</li>
   </div>
 </template>
 
 <script setup>
-defineProps({ dados: Object })
+defineProps({
+  dados: {
+    type: Object,
+    required: true
+  },
+  elevation: {
+    type: Number,
+    required: true
+  }
+})
 </script>
 
 <style scoped>

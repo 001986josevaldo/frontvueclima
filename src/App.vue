@@ -4,11 +4,14 @@ import Footer from './components/Footer.vue'
 import ClimaPainel from './views/ClimaPainel.vue'
 import { ref } from 'vue'
 
+// Criando uma variável reativa para armazenar os dados do clima
 const dadosClima = ref(null)
 
+// Função para atualizar os dados do clima
 const atualizarDados = (dados) => {
   dadosClima.value = dados
 }
+
 </script>
 
 <template>
@@ -17,6 +20,8 @@ const atualizarDados = (dados) => {
     <h1>Climajá - Your Weather App</h1>
     <p>
       Search for a zip code and explore weather data and forecasts.</p>
+    
+    <!-- Condicional para garantir que dadosClima não seja null antes de passar para o componente -->
     <ClimaPainel v-if="dadosClima" :dados="dadosClima" />
 
   </main>

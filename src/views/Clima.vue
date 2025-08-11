@@ -8,12 +8,8 @@
             <div class="icone">
                 {{ dados.is_day === 1 ? '☀️' : '🌙' }}
             </div>
-            <div class="valor">{{ Math.round(dados.temperature) }}<sup>º</sup></div>
+            <div class="valor">{{ Math.round(dados.temperatura) }}<sup>º</sup></div>
         </div>
-
-        <p class="sensacao">
-            🌡️<strong> Sensação:</strong> {{ Math.round(dados.temperature) }}º
-        </p>
 
         <ul class="detalhes">
             <li>
@@ -22,15 +18,12 @@
             </li>
             <li>
                 <span class="label">🧭 <strong> Direção do Vento:</strong></span>
-                <span>{{ dados.winddirection }}°</span>
+                <span translate="no">{{ dados.winddirection }}° - {{(windDirection(dados.winddirection))}}</span>
             </li>
+
             <li>
-                <span class="label">📊<strong> Intervalo de Atualização:</strong></span>
-                <span>{{ dados.interval / 60 }} min</span>
-            </li>
-            <li>
-                <span class="label">☁️ <strong>Condição (weather code):</strong></span>
-                <span>{{ dados.weathercode }}</span>
+                <span class="label">☁️ <strong>Condição:</strong></span>
+                <span>{{ dados.is_day === 1 ? 'Dia': 'Noite'}}</span>
             </li>
 
             <li>
@@ -49,6 +42,20 @@ const props = defineProps({
   dados: Object,
   localizacao: Object
 })
+
+// Função para converter direção do vento em graus para pontos cardeais
+const windDirection = (degrees) => {
+  if (degrees >= 0 && degrees < 45) return "N";
+  if (degrees >= 45 && degrees < 90) return "NE";
+  if (degrees >= 90 && degrees < 135) return "E";
+  if (degrees >= 135 && degrees < 180) return "SE";
+  if (degrees >= 180 && degrees < 225) return "S";
+  if (degrees >= 225 && degrees < 270) return "SW";
+  if (degrees >= 270 && degrees < 315) return "W";
+  if (degrees >= 315 && degrees < 360) return "NW";
+  return "Desconhecido"; // Caso algum valor fora do intervalo esperado seja passado
+}
+
 
 </script>
 
